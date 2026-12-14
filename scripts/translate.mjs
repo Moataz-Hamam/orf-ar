@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Holt österreichische Schlagzeilen per RSS, lässt Claude sie kategorisieren
+// Holt österreichische Schlagzeilen per RSS, lässt sie per KI-Sprachmodell kategorisieren
 // und natürlich ins Arabische übersetzen, und schreibt das Ergebnis nach
 // public/data/news.json.
 

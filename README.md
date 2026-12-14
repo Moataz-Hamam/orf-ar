@@ -1,7 +1,7 @@
 # أخبار النمسا بالعربية — ORF Arabisch
 
 Automatisiertes Projekt, das aktuelle österreichische Nachrichten (ORF-RSS-Feed)
-abruft, mit Claude natürlich ins Arabische übersetzt und auf einer modernen,
+abruft, mit einem KI-Sprachmodell natürlich ins Arabische übersetzt und auf einer modernen,
 RTL-fähigen Webseite mit Kategoriefilter anzeigt — vollautomatisch aktualisiert.
 
 ## Architektur & Technologieentscheidungen
@@ -10,7 +10,7 @@ RTL-fähigen Webseite mit Kategoriefilter anzeigt — vollautomatisch aktualisie
 |---|---|---|
 | Datenquelle | ORF RSS (`rss.orf.at/news.xml`) | offizieller, kostenloser, stabiler Feed österreichischer Nachrichten |
 | Fetch/Übersetzung | Node.js-Skript (`scripts/translate.mjs`) | RSS-Parsing und HTTP-Calls sind in Node simpel; läuft ohne Server, ideal für CI |
-| Übersetzung | Claude API (`@anthropic-ai/sdk`, Modell `claude-haiku-4-5`) | erzeugt journalistisch-natürliche statt wörtliche Übersetzungen; günstig/schnell genug für kurze Schlagzeilen; Modell per Env austauschbar |
+| Übersetzung | Anthropic-API (`@anthropic-ai/sdk`) | erzeugt journalistisch-natürliche statt wörtliche Übersetzungen; günstig/schnell genug für kurze Schlagzeilen; Modell per Env austauschbar |
 | Speicherung | `public/data/news.json` | einfaches, versioniertes, diff-bares Format ohne Datenbank-Overhead; wird inkrementell gemergt, damit bereits übersetzte Titel nicht erneut (kostenpflichtig) übersetzt werden |
 | Website | statisches HTML/CSS/Vanilla-JS | kein Build-Schritt nötig, minimale Angriffsfläche, lädt `data/news.json` per `fetch()`; RTL nativ über `dir="rtl"` |
 | Automatisierung | GitHub Actions (Cron alle 3 Std. + `workflow_dispatch`) | läuft ohne eigenen Server/Account, Secrets bleiben sicher in GitHub gespeichert |
@@ -72,7 +72,7 @@ ignorierten `.env`.
 2. Bereits vorhandene, übersetzte Einträge aus `public/data/news.json`
    werden wiederverwendet — es wird nur **neu erschienenen** Schlagzeilen
    übersetzt (spart API-Kosten und Zeit).
-3. Claude übersetzt Titel batchweise (bis zu 20 pro Anfrage) mit einem
+3. Das Modell übersetzt Titel batchweise (bis zu 20 pro Anfrage) mit einem
    Prompt, der explizit natürliche, journalistische Formulierung statt
    wörtlicher Übersetzung verlangt.
 4. Ergebnis wird nach Datum sortiert, auf die neuesten `MAX_ITEMS` (Standard 60)
